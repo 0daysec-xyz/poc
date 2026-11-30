@@ -1,1 +1,257 @@
-<h4>index page</h4>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>0daySec | Offensive Zero-day Security Intelligence & Audits</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cloudflare.com" rel="stylesheet">
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <style>
+        :root {
+            --neon-cyan: #00f3ff;
+            --dark-bg: #060608;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #e2e8f0;
+            font-family: 'Space Grotesk', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+                .code-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            opacity: 0.5; 
+            pointer-events: none;
+            overflow: hidden;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--neon-cyan);
+            line-height: 1.5;
+            mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+        }
+
+        .code-column {
+            position: absolute;
+            top: -100%;
+            white-space: pre;
+            animation: scrollCode 60s linear infinite;
+        }
+
+        @keyframes scrollCode {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(50%); }
+        }
+
+        .glow-mesh {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 243, 255, 0.08) 0%, transparent 60%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glass-card {
+            background: rgba(15, 15, 20, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s ease;
+        }
+
+        .glass-card:hover {
+            border-color: var(--neon-cyan);
+            transform: translateY(-8px);
+            box-shadow: 0 0 40px rgba(0, 243, 255, 0.1);
+        }
+		/* Container styling */
+.latest-research {
+    padding: 20px;
+    color: #ffffff; /* Forces white text */
+}
+
+.section-title {
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+
+/* The Grid Logic */
+.research-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Default: 1 column for mobile */
+    gap: 25px;
+    list-style: none;
+    padding: 0;
+}
+
+/* Desktop Switch: 2 Columns */
+@media (min-width: 768px) {
+    .research-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Individual Card Styling */
+.research-card {
+    background: rgba(255, 255, 255, 0.05); /* Subtle dark card background */
+    padding: 20px;
+    border: 1px solid #444;
+    border-radius: 4px;
+    transition: transform 0.2s ease;
+}
+
+.research-card:hover {
+    border-color: #00ff00; /* A "hacker green" highlight on hover */
+    transform: translateY(-3px);
+}
+
+.research-card a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.research-card a:hover {
+    text-decoration: underline;
+}
+
+.research-card p {
+    color: #cccccc; /* Slightly dimmed for readability */
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.research-card small {
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+    </style>
+</head>
+<body>
+
+    <!-- Solidity Code Background -->
+    <div class="code-bg" id="codeBg"></div>
+    <div class="glow-mesh"></div>
+
+    <!-- Navigation -->
+    <nav class="flex justify-between items-center p-8 max-w-7xl mx-auto relative z-10">
+        <div class="text-2xl font-bold tracking-tighter text-white">0day<span class="text-[#00f3ff]">_Sec</span></div>
+        <div class="hidden md:flex gap-10 text-sm font-medium tracking-wide uppercase text-gray-400">
+            <a href="#services" class="hover:text-white transition">Audits</a>
+            <a href="#services" class="hover:text-white transition">Bug Bounties</a>
+            <a href="/research" class="hover:text-white transition">Research</a>
+            <a href="https://x.com/0daysec_xyz" class="hover:text-white transition">Contact</a>
+        </div>
+        <button class="px-6 py-2 border border-[#00f3ff] text-[#00f3ff] hover:bg-[#00f3ff] hover:text-black transition duration-300 rounded-full font-bold"><a href="https://x.com/0daysec_xyz">Get in touch</a></button>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="max-w-7xl mx-auto px-8 pt-24 pb-10 text-center relative z-10">
+        <div class="mono text-xs mb-4 text-[#00f3ff] tracking-[0.3em] uppercase opacity-70">Securing Your Infrastructure</div>
+        <h1 class="text-6xl md:text-8xl font-bold mb-8 tracking-tighter leading-none">
+            READY FOR THE <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600">UNFORESEEN</span>
+        </h1>
+        <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-12">
+            Institutional-grade, hybrid-intelligent (HI) security research and smart contract audits. We zero-in on vulnerabilities before they become exploits. We find what both humans and AI tools miss.
+        </p>
+        <div class="flex flex-col md:flex-row justify-center gap-6">
+            <button class="px-10 py-4 bg-[#00f3ff] text-black font-bold rounded-xl hover:scale-105 transition transform"><a href="https://x.com/0daysec_xyz">Request Your Free* Audit</a></button>
+            <button class="px-10 py-4 glass-card text-white font-bold rounded-xl hover:bg-white/10 transition"><a href="/research">Past Research & Disclosures</a></button>
+        </div>
+		<p><br /></p>
+        <p class="text-xl text-gray-400 mx-auto mb-12">
+            <i>*Most audits are "rubber stamps." We operate on a contingency model because we are confident in our ability to find what others miss. If our research finds zero critical or high-severity vulnerabilities, you pay $0.</i>
+        </p>
+    </header>
+<!-- 	
+	<div class="latest-research max-w-7xl mx-auto">
+  <h2 class="section-title">Latest Research</h2>
+  <ul class="research-grid">
+    {{ range first 4 (where .Site.RegularPages "Section" "research") }}
+    <li class="research-card">
+      <a href="{{ .Permalink }}"><h3 class="text-2xl font-bold mb-4 text-cyan-400">{{ .Title }}</h3></a>
+      <p>{{ .Summary | truncate 150 }}</p>
+      <small>{{ .Date.Format "Jan 2, 2006" }}</small>
+    </li>
+    {{ end }}
+  </ul>
+</div>
+ -->
+    <!-- Services Grid -->
+    <section class="max-w-7xl mx-auto px-8 py-20 relative z-10">
+        <div id="services" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glass-card p-10 rounded-3xl">
+                <div class="text-3xl mb-6 text-cyan-400"><i class="fa-solid fa-file-shield"></i></div>
+                <h3 class="text-2xl font-bold mb-4">Web3 and AppSec</h3>
+                <p class="text-gray-400 mb-6">Hybrid-intelligent, offensive security & 0-day research: Web/API/Mobile, AppSec, Web3/Smart Contracts.</p>
+                <div class="mono text-xs text-cyan-400 font-bold">STIR / FUZZ / FORMAL VERIF</div>
+            </div>
+
+            <div class="glass-card p-10 rounded-3xl">
+                <div class="text-3xl mb-6 text-cyan-400"><i class="fa-solid fa-bug"></i></div>
+                <h3 class="text-2xl font-bold mb-4">Bug Bounties</h3>
+                <p class="text-gray-400 mb-6">Managed bounty programs to incentivize the world's best whitehats to secure your code.</p>
+                <div class="mono text-xs text-cyan-400 font-bold">24/7 MONITORING</div>
+            </div>
+
+            <div class="glass-card p-10 rounded-3xl">
+                <div class="text-3xl mb-6 text-cyan-400"><i class="fa-solid fa-radar"></i></div>
+                <h3 class="text-2xl font-bold mb-4">0-Day Research</h3>
+                <p class="text-gray-400 mb-6">Proprietary zero-day, blackhat-POV hunt & threat intelligence finding missed vulnerabilities in Web3 infra.</p>
+                <div class="mono text-xs text-cyan-400 font-bold">FORENSIC READINESS</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center py-20 text-gray-600 text-sm relative z-10">
+        <div class="mono mb-4 italic text-cyan-500/50">"Secure from Day Zero"</div>
+        &copy; 2026 0daysec.xyz Research Lab. All rights reserved.
+    </footer>
+
+    <script>
+        // Generating the Solidity background columns
+        const solidityCode = [
+            "contract Security {",
+            "  mapping(address => uint) balances;",
+            "  function audit() public {",
+            "    require(msg.sender == owner);",
+            "    selfdestruct(payable(owner));",
+            "  }",
+            "}",
+            "interface IFlashLoan {",
+            "  function execute() external;",
+            "}",
+            "// Vulnerability detected in L14",
+            "function proxyCall(address target) {",
+            "  (bool success,) = target.delegatecall(data);",
+            "  require(success);",
+            "}"
+        ];
+
+        const bg = document.getElementById('codeBg');
+        const columns = Math.floor(window.innerWidth / 200);
+
+        for (let i = 0; i < columns; i++) {
+            const div = document.createElement('div');
+            div.className = 'code-column';
+            div.style.left = (i * 200) + 'px';
+            div.style.animationDuration = (Math.random() * 30 + 40) + 's';
+            div.style.opacity = Math.random() * 0.5 + 0.2;
+            
+            let content = "";
+            for(let j=0; j<50; j++) {
+                content += solidityCode.join("\n") + "\n\n";
+            }
+            div.innerText = content;
+            bg.appendChild(div);
+        }
+    </script>
+</body>
+</html>
